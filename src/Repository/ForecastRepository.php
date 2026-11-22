@@ -29,4 +29,6 @@ class ForecastRepository extends ServiceEntityRepository
         return $result;
     }
 
+
+
 }

@@ -15,4 +15,15 @@ class LocationRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Location::class);
     }
+
+    public function findByCountryAndCity(string $countryCode, string $city){
+        $qb = $this->createQueryBuilder('l');
+           $qb ->andWhere('l.country = :country')
+            ->setParameter('country', $countryCode)
+            ->andWhere('l.city = :city')
+            ->setParameter('city', $city);
+        $query = $qb->getQuery();
+        $result = $query->getResult();
+        return $result;
+    }
 }
