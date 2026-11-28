@@ -22,8 +22,6 @@ class LocationRepository extends ServiceEntityRepository
             ->setParameter('country', $countryCode)
             ->andWhere('l.city = :city')
             ->setParameter('city', $city);
-        $query = $qb->getQuery();
-        $result = $query->getResult();
-        return $result;
+        return $qb->getQuery()->getOneOrNullResult();
     }
 }
