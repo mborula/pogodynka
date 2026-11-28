@@ -1,0 +1,10 @@
+{
+    "forecasts": [
+        {% for measurement in measurements %}
+        {
+            "date": "{{ measurement.date|date('Y-m-d') }}",
+            "celsius": "{{ measurement.temperature }}"
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ]
+}
